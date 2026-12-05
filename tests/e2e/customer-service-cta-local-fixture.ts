@@ -93,7 +93,7 @@ const bottomNavigation = [
   },
 ];
 
-const bootstrap = {
+export const bootstrap = {
   pointer: {
     schemaVersion: 2,
     contentVersion: POINTER_VERSION,

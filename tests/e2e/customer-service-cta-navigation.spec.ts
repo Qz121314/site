@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { installLocalCustomerServiceCtaFixture } from './customer-service-cta-local-fixture';
+import {
+  bootstrap,
+  installLocalCustomerServiceCtaFixture,
+} from './customer-service-cta-local-fixture';
 import {
   installLocalMessagesArticleFixture,
   MESSAGE_CARD_IDS,
@@ -8,6 +11,44 @@ import {
 import { findPublishedProductRoute } from './published-storefront-fixtures';
 
 const useLocalFixture = process.env.E2E_LOCAL_SERVER === '1';
+
+test('home shows every visible published section', async ({ page }) => {
+  test.skip(!useLocalFixture, 'Uses the deterministic local fixture.');
+  await installLocalCustomerServiceCtaFixture(page);
+  const base = bootstrap.sectionsIndex.sections[0]!;
+  const extra = { ...base, id: 'extra', slug: 'live-cam', name: 'Live Cam' };
+  const unpublished = {
+    ...base,
+    id: 'unpublished',
+    slug: 'unpublished',
+    name: 'Unpublished',
+  };
+  const hidden = { ...base, id: 'hidden', slug: 'hidden', name: 'Hidden' };
+  await page.route('**/api/public/storefront/bootstrap', (route) =>
+    route.fulfill({
+      json: {
+        ...bootstrap,
+        pointer: {
+          ...bootstrap.pointer,
+          sections: {
+            ...bootstrap.pointer.sections,
+            extra: bootstrap.pointer.sections['cta-section'],
+          },
+        },
+        sectionsIndex: {
+          ...bootstrap.sectionsIndex,
+          sections: [base, extra, unpublished],
+          hiddenSections: [hidden],
+        },
+      },
+    }),
+  );
+  await page.goto('/');
+  const cards = page.locator('.browse-section-card');
+  await expect(cards).toHaveCount(2);
+  await expect(cards.nth(0)).toContainText('Escorts');
+  await expect(cards.nth(1)).toContainText('Live Cam');
+});
 
 test('homepage section card and CTA enter the conversion route while Browse links stay unchanged', async ({
   page,
