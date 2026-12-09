@@ -13,7 +13,10 @@ function publishedSections(bootstrap: StorefrontBootstrap): PublicSection[] {
   const pointer = bootstrap.pointer;
   return bootstrap.home.allSections
     .filter((section) => {
-      return pointer.schemaVersion !== 2 || Boolean(pointer.sections[section.id]);
+      return (
+        section.slug.toLowerCase() !== 'reviews' &&
+        (pointer.schemaVersion !== 2 || Boolean(pointer.sections[section.id]))
+      );
     })
     .sort(
       (left, right) => Number(right.slug === 'escorts') - Number(left.slug === 'escorts'),
