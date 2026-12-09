@@ -506,8 +506,8 @@
 
 .home-shortcuts.is-adaptive {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
   padding: 0;
   overflow: visible;
 }
@@ -515,13 +515,15 @@
 .home-shortcuts.is-adaptive .home-shortcut {
   position: relative;
   display: flex;
+  box-sizing: border-box;
+  width: 100%;
   min-width: 0;
   min-height: 0;
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-end;
-  gap: 6px;
-  padding: 18px;
+  gap: 5px;
+  padding: 16px;
   overflow: hidden;
   border: 1px solid var(--theme-art-media-frame, var(--line));
   border-radius: var(--theme-radius-card, 18px);
@@ -556,10 +558,10 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    180deg,
-    rgb(12 10 11 / 8%) 12%,
-    rgb(12 10 11 / 30%) 46%,
-    rgb(12 10 11 / 86%) 100%
+    90deg,
+    rgb(12 10 11 / 88%) 0%,
+    rgb(12 10 11 / 60%) 45%,
+    rgb(12 10 11 / 16%) 100%
   );
   content: '';
   pointer-events: none;
@@ -614,7 +616,7 @@
 
 .home-shortcuts.is-adaptive .home-shortcut-description {
   display: -webkit-box;
-  max-width: 48ch;
+  max-width: 28ch;
   overflow: hidden;
   color: rgb(255 255 255 / 78%);
   font-size: 0.78rem;
@@ -629,15 +631,13 @@
   min-height: 34px;
   align-items: center;
   align-self: flex-start;
-  margin-top: 6px;
-  padding: 0 12px;
-  border: 1px solid rgb(255 255 255 / 32%);
-  border-radius: var(--theme-radius-control, 12px);
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
   color: #fff;
-  background: rgb(20 16 17 / 24%);
+  background: transparent;
   font-size: 0.7rem;
   font-weight: 700;
-  backdrop-filter: blur(12px);
 }
 
 .home-shortcuts.is-adaptive .home-shortcut:active {
@@ -649,11 +649,11 @@
 }
 
 .home-shortcuts.is-adaptive[data-section-count='2'] .home-shortcut {
-  min-height: 214px;
+  min-height: 164px;
 }
 
 .home-shortcuts.is-adaptive[data-section-count='3'] {
-  grid-template-rows: 210px 148px;
+  grid-auto-rows: minmax(164px, auto);
 }
 
 .home-shortcuts.is-adaptive[data-section-count='3'] .home-shortcut:first-child {
@@ -661,7 +661,7 @@
 }
 
 .home-shortcuts.is-adaptive[data-section-count='4'] {
-  grid-template-rows: 210px 142px 92px;
+  grid-auto-rows: minmax(164px, auto);
 }
 
 .home-shortcuts.is-adaptive[data-section-count='4'] .home-shortcut:first-child,
