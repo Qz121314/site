@@ -53,7 +53,7 @@
 
   .browse-section-list:not(.is-single) {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(164px, auto);
   }
 
   .browse-section-list:not(.is-single) .browse-section-card {
@@ -65,7 +65,7 @@
     right: 17px;
     bottom: 17px;
     left: 17px;
-    gap: 10px;
+    gap: 8px;
   }
 
   .browse-section-card-content strong {
@@ -81,8 +81,8 @@
   }
 
   .browse-section-card-action {
-    min-height: 46px;
-    padding-inline: 15px;
+    min-height: 44px;
+    padding-inline: 13px;
     border: 1px solid color-mix(in srgb, var(--surface, #f8eee8) 78%, white);
     color: var(--text, #35232c);
     background: var(--surface, #f8eee8);
